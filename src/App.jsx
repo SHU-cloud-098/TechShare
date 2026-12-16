@@ -10,21 +10,19 @@ import {
 } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import "./App.css";
-
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
+import { useSearch } from "./hooks/useSearch";
+import Layout from "./components/Layout";
 // APIのURL
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/articles";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:3000/articles";
 
 // 記事一覧画面
 function ArticleList() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
-  const filteredArticles = articles.filter(
-    (article) =>
-      article.title.toLowerCase().includes(search.toLowerCase()) ||
-      article.content.toLowerCase().includes(search.toLowerCase()),
-  );
+  const { search, setSearch, filteredArticles } = useSearch(articles);
 
   useEffect(() => {
     fetch(API_URL)
@@ -365,56 +363,42 @@ function EditArticle() {
   );
 }
 // アプリ全体の設定
-function App() {
-  // ログイン状態を管理する
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  // ログイン・ログアウトを切り替える
-  const toggleLogin = () => {
-    setIsLoggedIn(!isLoggedIn);
-  };
+function AppContent() {
+  // Contextからログイン情報を取得する
+  const { isLoggedIn } = useAuth();
 
   return (
     <BrowserRouter>
-      <div className="app">
-        <header className="header">
-          <h1>
-            <Link to="/" className="header-logo">
-              TechShare
-            </Link>
-          </h1>
-
-          <div className="header-actions">
-            {isLoggedIn && (
-              <Link to="/articles/new" className="new-article-button">
-                ＋ 新規投稿
-              </Link>
-            )}
-            {isLoggedIn && <span className="user-name">Tech Taro</span>}
-
-            <button className="login-button" onClick={toggleLogin}>
-              {isLoggedIn ? "ログアウト" : "ログイン"}
-            </button>
-          </div>
-        </header>
-
-        <Routes>
+      <Routes>
+        <Route element={<Layout />}>
           <Route path="/" element={<ArticleList />} />
+
           <Route
             path="/articles/new"
             element={isLoggedIn ? <NewArticle /> : <Navigate to="/" replace />}
           />
+
           <Route
             path="/articles/:id"
             element={<ArticleDetail isLoggedIn={isLoggedIn} />}
           />
+
           <Route
             path="/articles/:id/edit"
             element={isLoggedIn ? <EditArticle /> : <Navigate to="/" replace />}
           />
-        </Routes>
-      </div>
+        </Route>
+      </Routes>
     </BrowserRouter>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }
 
