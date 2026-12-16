@@ -1,0 +1,318 @@
+.header {
+  background-color: #172554;
+  color: white;
+  padding: 20px 32px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.container h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.article-list {
+  display: grid;
+  gap: 20px;
+}
+
+.article-card {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.article-card h3 {
+  color: #1e293b;
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.article-content {
+  color: #475569;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.article-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ヘッダーのロゴ */
+.header-logo {
+  color: white;
+  text-decoration: none;
+}
+
+/* 記事タイトルのリンク */
+.article-link {
+  color: #1e293b;
+  text-decoration: none;
+}
+
+.article-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* 記事一覧に戻るリンク */
+.back-link {
+  display: inline-block;
+  color: #2563eb;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* 記事詳細画面 */
+.article-detail {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.article-detail h2 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+/* Markdown本文 */
+.markdown-body {
+  margin-top: 32px;
+  color: #334155;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.markdown-body h2 {
+  font-size: 24px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+
+.markdown-body ul {
+  padding-left: 24px;
+}
+
+.markdown-body pre {
+  background-color: #f1f5f9;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.markdown-body code {
+  font-family: monospace;
+  background-color: #f1f5f9;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+/* ヘッダーの配置 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ヘッダー右側の配置 */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ログインユーザー名 */
+.user-name {
+  color: white;
+  font-size: 14px;
+}
+
+/* ログインボタン */
+.login-button {
+  background-color: white;
+  color: #1e293b;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* マウスを乗せたとき */
+.login-button:hover {
+  background-color: #e2e8f0;
+}
+
+/* 検索欄のデザイン */
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* 検索結果が0件の場合 */
+.no-results {
+  text-align: center;
+  color: #64748b;
+  padding: 40px 20px;
+  font-size: 16px;
+}
+
+/* 新規投稿ボタン */
+.new-article-button {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.new-article-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* 新規記事投稿フォーム */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group textarea {
+  min-height: 250px;
+  resize: vertical;
+}
+
+/* 記事投稿ボタン */
+.submit-button {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* 編集ボタン */
+.edit-button {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.edit-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* 削除ボタン */
+.delete-button {
+  background-color: #dc2626;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #b91c1c;
+}
+
+/* Markdownプレビュー */
+.markdown-preview {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.markdown-preview h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}

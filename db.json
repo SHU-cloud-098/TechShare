@@ -1,0 +1,32 @@
+{
+  "articles": [
+    {
+      "id": "1",
+      "title": "React Hooksの完全理解",
+      "content": "## React Hooksについて\n\nreactの基本的な機能を紹介します。\n\n- useState\n- useEffect\n- useMemo",
+      "author": "Tech Taro",
+      "createdAt": "2026-05-14"
+    },
+    {
+      "id": "2",
+      "title": "Tailwind CSSで爆速コーディング",
+      "content": "## Tailwind CSSとは\n\n効率よくWebサイトを作成するためのCSSフレームワークです。\n\n- デザインを効率化できる\n- スタイルを簡単に設定できる",
+      "author": "Front Engineer",
+      "createdAt": "2026-05-15"
+    },
+    {
+      "title": "JavaScriptの基礎",
+      "content": "## JavaScriptとは\n\nWebサイトに動きを加えるためのプログラミング言語です。\n\n### 主な特徴\n\n- ボタンのクリック処理\n- 入力内容のチェック\n- データの取得や送信",
+      "author": "Tech Taro",
+      "createdAt": "2026-12-16",
+      "id": "KRvF1zI"
+    },
+    {
+      "title": "Reactの基礎【更新版】",
+      "content": "## Reactとは\n\nWebアプリケーションの画面を作るためのJavaScriptライブラリです。\n\n### 主な特徴\n\n- コンポーネントによる画面作成\n- useStateによる状態管理\n- 効率的な画面更新\n\n### 更新テスト\n\n記事の編集機能を追加しました。",
+      "author": "Tech Taro",
+      "createdAt": "2026-12-16",
+      "id": "T-wenxo"
+    }
+  ]
+}
