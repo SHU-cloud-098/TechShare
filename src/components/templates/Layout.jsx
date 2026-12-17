@@ -26,11 +26,11 @@ export default function Layout() {
         <div className="header-actions">
           {isLoggedIn && (
             <Link to="/create" className="new-article-button">
-              ＋ 新規投稿
+              ＋ 記事を書く
             </Link>
           )}
 
-          {isLoggedIn && <span className="user-name">Tech Taro</span>}
+          {isLoggedIn && <span className="user-name">ようこそ、Tech Taroさん</span>}
 
           <button className="login-button" onClick={toggleLogin}>
             {isLoggedIn ? "ログアウト" : "ログイン"}
