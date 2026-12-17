@@ -12,10 +12,9 @@ import ReactMarkdown from "react-markdown";
 import "./App.css";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { useSearch } from "./hooks/useSearch";
-import Layout from "./components/Layout";
+import Layout from "./components/templates/Layout";
 // APIのURL
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:3000/articles";
+const API_URL = import.meta.env.VITE_API_URL;
 
 // 記事一覧画面
 function ArticleList() {
@@ -54,7 +53,7 @@ function ArticleList() {
       {loading && <p>読み込み中...</p>}
       {error && <p>{error}</p>}
       {!loading && !error && filteredArticles.length === 0 && (
-        <p className="no-results">検索条件に一致する記事がありません。</p>
+        <p className="no-results">記事が見つかりません</p>
       )}
       <div className="article-list">
         {filteredArticles.map((article) => (
@@ -330,7 +329,7 @@ function EditArticle() {
         ← 記事詳細に戻る
       </Link>
 
-      <h2>記事編集</h2>
+      <h2>記事の編集</h2>
 
       <form className="article-form" onSubmit={handleUpdate}>
         <div className="form-group">
@@ -356,13 +355,14 @@ function EditArticle() {
         </div>
 
         <button type="submit" className="submit-button">
-          記事を更新する
+          更新する
         </button>
       </form>
     </main>
   );
 }
 // アプリ全体の設定
+
 
 function AppContent() {
   // Contextからログイン情報を取得する
@@ -376,6 +376,12 @@ function AppContent() {
 
           <Route
             path="/articles/new"
+            element={isLoggedIn ? <NewArticle /> : <Navigate to="/" replace />}
+          />
+
+          {/* 未ログイン時の新規投稿画面へのアクセス制御 */}
+          <Route
+            path="/create"
             element={isLoggedIn ? <NewArticle /> : <Navigate to="/" replace />}
           />
 

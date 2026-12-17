@@ -1,5 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../../contexts/AuthContext";
 
 // 各画面で共通して使用するレイアウト
 export default function Layout() {
@@ -25,22 +25,14 @@ export default function Layout() {
 
         <div className="header-actions">
           {isLoggedIn && (
-            <Link
-              to="/articles/new"
-              className="new-article-button"
-            >
+            <Link to="/create" className="new-article-button">
               ＋ 新規投稿
             </Link>
           )}
 
-          {isLoggedIn && (
-            <span className="user-name">Tech Taro</span>
-          )}
+          {isLoggedIn && <span className="user-name">Tech Taro</span>}
 
-          <button
-            className="login-button"
-            onClick={toggleLogin}
-          >
+          <button className="login-button" onClick={toggleLogin}>
             {isLoggedIn ? "ログアウト" : "ログイン"}
           </button>
         </div>
